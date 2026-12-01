@@ -1,7 +1,7 @@
 {
   "hash_receipt_id": "HOSTILE_RUNTIME_CASE_001_RECEIPT_SHA256",
   "source_receipt": "Receipts\\HOSTILE_RUNTIME_CASE_001_RECEIPT.json",
-  "sha256": "005609c943d9148792b37201c08c6d75a1ea4eb9d27727727c78a276eb6d4674",
+  "sha256": "fb34bb00d982fed9821cc9205457931a8bfc0036a4c047161a5de663dd8031e7",
   "generated_at_utc": "2026-05-22T06:44:09.981806+00:00",
   "verification_scope": "deterministic hostile-runtime receipt integrity",
   "boundary": {
