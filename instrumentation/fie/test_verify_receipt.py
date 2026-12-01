@@ -76,6 +76,14 @@ class ReceiptVerifierTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("Status: HOLD", result.stdout)
 
+    def test_non_object_reference_json(self):
+        for value in (None, [], "reference", 42):
+            with self.subTest(value=value):
+                self.reference.write_text(json.dumps(value), encoding="utf-8")
+                result = self.run_verifier()
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn("Status: HOLD", result.stdout)
+
     def test_original_files_unchanged(self):
         before_receipt = self.receipt.read_bytes()
         before_reference = self.reference.read_bytes()

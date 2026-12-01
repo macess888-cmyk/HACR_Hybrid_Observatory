@@ -13,6 +13,9 @@ def verify(receipt_path, reference_path):
 
     try:
         metadata = json.loads(reference.read_text(encoding="utf-8"))
+        if not isinstance(metadata, dict):
+            return "HOLD", "Expected a JSON object in the reference"
+
         expected = metadata.get("sha256")
 
         if not isinstance(expected, str):
@@ -23,7 +26,11 @@ def verify(receipt_path, reference_path):
         ):
             return "HOLD", "Invalid SHA-256 format"
 
-        actual = hashlib.sha256(receipt.read_bytes()).hexdigest()
+        receipt_hash = hashlib.sha256()
+        with receipt.open("rb") as receipt_file:
+            for chunk in iter(lambda: receipt_file.read(65536), b""):
+                receipt_hash.update(chunk)
+        actual = receipt_hash.hexdigest()
 
         if actual.lower() != expected.lower():
             return "FAIL", "Receipt hash mismatch"
