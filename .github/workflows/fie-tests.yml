@@ -17,6 +17,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: macess888-cmyk/riemann-workbench
+          token: ${{ secrets.RIEMANN_READ_TOKEN }}
           ref: e18cc0a4ba70f31373d4036222cb133932090ddc
           path: _ci/riemann-workbench
           persist-credentials: false
