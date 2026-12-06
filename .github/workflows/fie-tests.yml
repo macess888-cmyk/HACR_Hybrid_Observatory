@@ -1,0 +1,17 @@
+name: FIE tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  fie-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12.8'
+      - name: Run FIE tests
+        run: python -B -m unittest discover -s instrumentation/fie -p 'test_*.py' -v

@@ -84,6 +84,27 @@ class ReceiptVerifierTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 2, result.stderr)
                 self.assertIn("Status: HOLD", result.stdout)
 
+    def test_large_receipt_mutation(self):
+        import hashlib
+
+        original = b"A" * (70 * 1024)
+        self.receipt.write_bytes(original)
+        self.reference.write_text(
+            json.dumps({"sha256": hashlib.sha256(original).hexdigest()}),
+            encoding="utf-8",
+        )
+
+        result = self.run_verifier()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Status: PASS", result.stdout)
+
+        with self.receipt.open("r+b") as receipt_file:
+            receipt_file.seek(65_536)
+            receipt_file.write(b"B")
+
+        result = self.run_verifier()
+        self.assertIn("Status: FAIL", result.stdout)
+
     def test_original_files_unchanged(self):
         before_receipt = self.receipt.read_bytes()
         before_reference = self.reference.read_bytes()

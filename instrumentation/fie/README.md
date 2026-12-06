@@ -41,3 +41,11 @@ Evidence artifacts do not authorize execution.
 If a claim cannot be classified within declared scope:
 
 HOLD.
+
+## Running the tests
+
+From the repository root in Windows PowerShell:
+
+    py -3 -B -m unittest discover -s instrumentation/fie -p 'test_*.py' -v
+
+This runs the evidence exchange, Riemann adapter, and receipt verifier suites.
