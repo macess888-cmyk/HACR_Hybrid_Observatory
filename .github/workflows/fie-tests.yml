@@ -1,0 +1,55 @@
+name: FIE tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  fie-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12.8'
+      - name: Check out pinned Riemann source
+        uses: actions/checkout@v7
+        with:
+          repository: macess888-cmyk/riemann-workbench
+          token: ${{ secrets.RIEMANN_READ_TOKEN }}
+          ref: e18cc0a4ba70f31373d4036222cb133932090ddc
+          path: _ci/riemann-workbench
+          persist-credentials: false
+
+      - name: Prepare and verify pinned Riemann inputs
+        shell: python
+        run: |
+          import hashlib
+          import os
+          from pathlib import Path
+
+          files = {
+              "evolution_trace.jsonl": "e75b4ef75c0cd881ec870eb282724fb1e69c9130fa9f9df2557de74c5b013173",
+              "scc_transition_receipt.json": "33e4537be1857770945a72ea65d4ba29cb43ee5f04662abc7080d66c91c5b72b",
+          }
+          source = Path("_ci/riemann-workbench/phase_mvp")
+          destination = Path(os.environ["RUNNER_TEMP"]) / "hacr-riemann-source"
+          destination.mkdir(exist_ok=True)
+
+          for name, expected in files.items():
+              data = (source / name).read_bytes()
+              data = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+              actual = hashlib.sha256(data).hexdigest()
+              if actual != expected:
+                  raise SystemExit(f"SHA-256 mismatch for {name}: {actual}")
+              (destination / name).write_bytes(data)
+              print(f"Verified {name}: {actual}")
+
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              env.write(f"HACR_RIEMANN_SOURCE={destination}\n")
+
+      - name: Run FIE tests
+        run: python -B -m unittest discover -s instrumentation/fie -p 'test_*.py' -v
+      - name: Run hostile-runtime receipt tests
+        run: python -B -m unittest discover -s tests -p 'test_verify_receipt.py' -v

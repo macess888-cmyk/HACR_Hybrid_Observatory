@@ -66,6 +66,10 @@ def main() -> None:
     if receipt["default"] != "UNKNOWN -> HOLD":
         fail("Default mismatch")
 
+    result = receipt["result"]
+    if not isinstance(result, dict) or result.get("classification") != receipt["semantic_output"]:
+        fail("result.classification must match semantic_output")
+
     print("PASS: receipt structure verified")
     print(f"receipt_id: {receipt['receipt_id']}")
     print(f"case_id: {receipt['case_id']}")

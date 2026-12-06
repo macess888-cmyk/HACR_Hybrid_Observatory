@@ -1,0 +1,73 @@
+{
+  "lens": "HACR_FIE_RIEMANN_INSPECTION",
+  "status": "HOLD",
+  "observer_mode": true,
+  "summary": "Independent structural recomputation reproduced the recorded t2 to t3 graph transition. Source authentication remains unresolved.",
+  "findings": [
+    {
+      "claim_id": "R001",
+      "claim_tag": "DERIVED",
+      "verdict": "PASS_OBSERVED",
+      "claim": "DB to Auth was the only added edge.",
+      "added_edges": [["DB", "Auth"]],
+      "removed_edges": []
+    },
+    {
+      "claim_id": "R002",
+      "claim_tag": "DERIVED",
+      "verdict": "PASS_OBSERVED",
+      "claim": "Strongly connected component count decreased.",
+      "before": 5,
+      "after": 2
+    },
+    {
+      "claim_id": "R003",
+      "claim_tag": "DERIVED",
+      "verdict": "PASS_OBSERVED",
+      "claim": "Largest cyclic component expanded.",
+      "before": 3,
+      "after": 6
+    },
+    {
+      "claim_id": "R004",
+      "claim_tag": "DERIVED",
+      "verdict": "PASS_OBSERVED",
+      "claim": "Twelve distinct ordered node pairs gained reachability.",
+      "gained": 12,
+      "lost": 0
+    }
+  ],
+  "derived_from": [
+    "evolution_trace.jsonl",
+    "scc_transition_receipt.json"
+  ],
+  "metadata": {
+    "specimen_id": "RIEMANN_INSPECTION_001",
+    "checkpoint": "HACR-FIE-BRIDGE-009A",
+    "version": "0.1.0",
+    "schema_version": "v0.9",
+    "record_type": "HISTORICAL_INSPECTION_SUMMARY",
+    "transition": ["t2", "t3"],
+    "source_fingerprints": {
+      "evolution_trace.jsonl": "e75b4ef75c0cd881ec870eb282724fb1e69c9130fa9f9df2557de74c5b013173",
+      "scc_transition_receipt.json": "33e4537be1857770945a72ea65d4ba29cb43ee5f04662abc7080d66c91c5b72b"
+    },
+    "inspection_checks_passed": 11,
+    "inspection_checks_total": 11,
+    "structural_standing": "PASS",
+    "reference_trust": "HOLD",
+    "runtime_behavior": "NOT_VERIFIED",
+    "authority": "NONE",
+    "execution_consumable": false,
+    "independent_authentication": false
+  },
+  "non_claims": [
+    "Not independently authenticated evidence",
+    "Not live runtime verification",
+    "Not spectral verification",
+    "Not full receipt validation",
+    "Not system certification",
+    "Not execution authorization",
+    "Not governance authority"
+  ]
+}

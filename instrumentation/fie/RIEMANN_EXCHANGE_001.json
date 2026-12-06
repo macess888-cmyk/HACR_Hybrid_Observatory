@@ -1,0 +1,81 @@
+{
+  "Schema": "HACR_OROCORE_EVIDENCE_EXCHANGE_CANDIDATE_V0_1",
+  "Checkpoint": "HACR-FIE-BRIDGE-011A",
+  "EvidenceID": "HACR-RIEMANN-INSPECTION-001-T2-T3",
+  "SourceSystem": "HACR_FIE",
+  "SourceArtifact": "RIEMANN_INSPECTION_001.json",
+  "SHA256": "9c071db0dca2293ab9a02ed6b436da18cdaf5339217647341d6e9626c018d070",
+  "ObservedUTC": null,
+  "Claim": "Selected structural findings for t2 to t3 were reproduced from pinned local records.",
+  "VerificationStanding": "HOLD",
+  "MappingStatus": "PARTIAL",
+  "Mode": "OBSERVER_ONLY",
+  "StructuralInspection": "PASS",
+  "Findings": [
+    {
+      "claim_id": "R001",
+      "claim_tag": "DERIVED",
+      "verdict": "PASS_OBSERVED",
+      "added_edges": [
+        [
+          "DB",
+          "Auth"
+        ]
+      ],
+      "removed_edges": []
+    },
+    {
+      "claim_id": "R002",
+      "claim_tag": "DERIVED",
+      "verdict": "PASS_OBSERVED",
+      "before": 5,
+      "after": 2
+    },
+    {
+      "claim_id": "R003",
+      "claim_tag": "DERIVED",
+      "verdict": "PASS_OBSERVED",
+      "before": 3,
+      "after": 6
+    },
+    {
+      "claim_id": "R004",
+      "claim_tag": "DERIVED",
+      "verdict": "PASS_OBSERVED",
+      "gained": 12,
+      "lost": 0
+    }
+  ],
+  "Provenance": {
+    "ReferenceCommit": "99a2f00",
+    "AdapterVersion": "0.1.1",
+    "AdapterSHA256": "9b686abee6dbff2a7f9c0f104a9e2eef7db1191834614e8041d7b31ef063306d",
+    "SourceFingerprints": {
+      "evolution_trace.jsonl": "e75b4ef75c0cd881ec870eb282724fb1e69c9130fa9f9df2557de74c5b013173",
+      "scc_transition_receipt.json": "33e4537be1857770945a72ea65d4ba29cb43ee5f04662abc7080d66c91c5b72b"
+    },
+    "IndependentAuthentication": false
+  },
+  "Limitations": [
+    "Independent source authenticity unresolved",
+    "Runtime behavior not verified",
+    "Operational consequences not established",
+    "Spectral verification not performed",
+    "General semantic verification not established"
+  ],
+  "NonClaims": [
+    "Not independent source authentication",
+    "Not runtime verification",
+    "Not spectral verification",
+    "Not full receipt validation",
+    "Not system certification",
+    "Not execution authorization"
+  ],
+  "ResearchQuestion": {
+    "Classification": "PROPOSED_INQUIRY",
+    "Text": "Do runtime traces show actual requests using the newly reachable routes?"
+  },
+  "ExecutionAuthority": "NONE",
+  "PromotionAuthority": "NONE",
+  "ExecutionConsumable": false
+}
