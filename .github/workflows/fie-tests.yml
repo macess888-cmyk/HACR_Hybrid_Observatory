@@ -51,3 +51,5 @@ jobs:
 
       - name: Run FIE tests
         run: python -B -m unittest discover -s instrumentation/fie -p 'test_*.py' -v
+      - name: Run hostile-runtime receipt tests
+        run: python -B -m unittest discover -s tests -p 'test_verify_receipt.py' -v
